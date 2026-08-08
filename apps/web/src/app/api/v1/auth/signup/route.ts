@@ -29,7 +29,7 @@ export async function POST(request: Request) {
         email,
         passwordHash,
         name,
-        organization: {
+        organizations: {
           create: {
             name: organizationName,
           }

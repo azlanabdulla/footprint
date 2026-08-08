@@ -14,13 +14,13 @@ export async function GET() {
     
     const user = await prisma.user.findUnique({
       where: { id: session.id },
-      include: { organization: true }
+      include: { organizations: true }
     });
     
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    if (!user || user.organizations.length === 0) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
     const sites = await prisma.site.findMany({
-      where: { organizationId: user.organizationId },
+      where: { organizationId: user.organizations[0].id },
       orderBy: { createdAt: 'desc' }
     });
 
@@ -35,10 +35,11 @@ export async function POST(request: Request) {
     const session = await requireAuth();
     
     const user = await prisma.user.findUnique({
-      where: { id: session.id }
+      where: { id: session.id },
+      include: { organizations: true }
     });
     
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    if (!user || user.organizations.length === 0) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
     const body = await request.json();
     const data = siteSchema.parse(body);
@@ -47,7 +48,7 @@ export async function POST(request: Request) {
       data: {
         name: data.name,
         domain: data.domain || '',
-        organizationId: user.organizationId
+        organizationId: user.organizations[0].id
       }
     });
 
