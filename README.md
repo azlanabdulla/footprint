@@ -75,3 +75,6 @@ Because the API uses a background worker, you should deploy the components separ
 3. **Frontend (`apps/web`):** Deploy seamlessly to **Vercel**. Ensure you set the `NEXT_PUBLIC_API_URL` environment variable to point to your deployed Render API.
 
 > **Note on SDK:** The SDK compiles to `dist/footprint.js`. You can host this file inside the `public` folder of your Next.js app, which will automatically serve it globally via Vercel's CDN.
+
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-yellow?logo=buymeacoffee)](https://www.buymeacoffee.com/azlanabdulla)
