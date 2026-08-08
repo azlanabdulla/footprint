@@ -15,9 +15,7 @@
     "dotenv": "^16.4.1",
     "fastify": "^4.26.1",
     "node-cron": "^4.6.0",
-    "zod": "^3.22.4"
-  },
-  "devDependencies": {
+    "zod": "^3.22.4",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20.11.16",
     "@types/node-cron": "^3.0.11",
