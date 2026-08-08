@@ -9,7 +9,6 @@ export default function DemoPage() {
     const script = document.createElement('script');
     script.src = '/footprint.js';
     script.setAttribute('data-site-id', 'demo-site-123');
-    script.setAttribute('data-endpoint', 'http://localhost:4000/api/v1/events');
     document.head.appendChild(script);
 
     return () => {
