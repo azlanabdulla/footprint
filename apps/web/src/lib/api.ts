@@ -1,17 +1,16 @@
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
 
 export async function fetchAPI(endpoint: string, options: RequestInit = {}) {
+  // Use relative URL if NEXT_PUBLIC_API_URL is just a path, or absolute if provided
   const res = await fetch(`${API_URL}${endpoint}`, {
     ...options,
     headers: {
       'Content-Type': 'application/json',
       ...options.headers,
     },
-    // Include credentials so the HTTP-only cookie is sent
-    credentials: 'omit', // In Next.js App Router server components we might handle this differently, but for client-side we use 'include'
+    credentials: 'omit', 
   });
 
-  // Default to include if not specified, required for cookies cross-origin
   if (options.credentials !== 'omit') {
     (options as any).credentials = 'include';
   }

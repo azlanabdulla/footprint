@@ -11,8 +11,9 @@ class FootprintSDK {
 
   constructor() {
     const script = document.currentScript as HTMLScriptElement;
+    const currentScriptUrl = new URL(script.src);
     this.siteId = script?.getAttribute('data-site-id') || (window as any).FOOTPRINT_SITE_ID;
-    this.endpoint = script?.getAttribute('data-endpoint') || API_ENDPOINT;
+    this.endpoint = script?.getAttribute('data-endpoint') || `${currentScriptUrl.origin}/api/v1/events`;
     
     if (!this.siteId) {
       console.warn('Footprint: No data-site-id found.');
