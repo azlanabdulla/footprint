@@ -77,4 +77,6 @@ Because the API uses a background worker, you should deploy the components separ
 > **Note on SDK:** The SDK compiles to `dist/footprint.js`. You can host this file inside the `public` folder of your Next.js app, which will automatically serve it globally via Vercel's CDN.
 
 
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-yellow?logo=buymeacoffee)](https://www.buymeacoffee.com/azlanabdulla)
+<a href="https://www.buymeacoffee.com/azlanabdulla" target="_blank">
+  <img src="https://img.shields.io/badge/%20Buy%20Me%20a%20Coffee-111827?style=for-the-badge&logo=buymeacoffee&logoColor=white" alt="Buy Me a Coffee">
+</a>
